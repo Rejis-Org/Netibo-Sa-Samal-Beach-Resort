@@ -23,7 +23,7 @@ export async function logChange(
   targetId: string,
   oldData: Json | null,
   newData: Json,
-  action: "created" | "updated" = "updated",
+  action: "created" | "updated" | "deleted" = "updated",
 ) {
   const { error } = await supabase.from("audit_log").insert({
     actor_id: actorId,

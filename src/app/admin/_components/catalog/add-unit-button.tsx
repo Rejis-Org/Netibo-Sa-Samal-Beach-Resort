@@ -3,21 +3,24 @@
 import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useEffect, useState, type FormEvent } from "react";
 import { createUnitAction } from "@/app/admin/_actions/catalog";
+import { ConfirmDialog } from "@/app/admin/_components/ui/confirm-dialog";
 import { Modal } from "@/app/admin/_components/ui/modal";
 import { UnitFormFields } from "./unit-form-fields";
 
 export function AddUnitButton() {
   const [open, setOpen] = useState(false);
   const [dirty, setDirty] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   function close() {
     setDirty(false);
+    setConfirmOpen(false);
     setOpen(false);
   }
 
   function requestClose() {
-    if (dirty && !window.confirm("Discard this new cottage or room? What you typed or uploaded will be lost.")) return;
-    close();
+    if (dirty) setConfirmOpen(true);
+    else close();
   }
 
   return (
@@ -28,6 +31,17 @@ export function AddUnitButton() {
       <Modal open={open} title="Add cottage or room" onRequestClose={requestClose}>
         <AddUnitForm onDirty={() => setDirty(true)} onCancel={requestClose} onSaved={close} />
       </Modal>
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Discard this new cottage or room?"
+        confirmLabel="Discard"
+        cancelLabel="Keep editing"
+        tone="danger"
+        onConfirm={close}
+        onCancel={() => setConfirmOpen(false)}
+      >
+        What you typed or uploaded will be lost.
+      </ConfirmDialog>
     </>
   );
 }

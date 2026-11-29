@@ -1,5 +1,7 @@
 export const errorMessages: Record<string, string> = {
   unit: "Please check the unit fields and try saving again.",
+  unitInUse:
+    "This cottage or room already has bookings, so it can't be deleted. Turn off \"Show on public site\" to hide it instead.",
   package: "Please check the package fields and try saving again.",
   settings: "Please check the setting value and try saving again.",
   access: "Only the owner account can change resort settings.",
@@ -21,6 +23,7 @@ export const errorMessages: Record<string, string> = {
 export const savedMessages: Record<string, string> = {
   manual: "Booking saved. The date is now on the calendar.",
   unitAdded: "Cottage or room added. The public pages now show the latest catalog.",
+  unitDeleted: "Cottage or room deleted.",
   booking: "Booking updated.",
   extended: "The stay was extended.",
   checkin: "Guest checked in.",

@@ -1,5 +1,6 @@
 import type { Database } from "@/lib/supabase/database.types";
 import { saveUnitAction } from "@/app/admin/_actions/catalog";
+import { DeleteUnitButton } from "./delete-unit-button";
 import { UnitFormFields } from "./unit-form-fields";
 
 type Unit = Database["public"]["Tables"]["units"]["Row"];
@@ -18,6 +19,13 @@ export function UnitEditor({ unit }: { unit: Unit }) {
           Save {unit.name}
         </button>
       </form>
+      <div className="admin-unit-danger">
+        <p>
+          Made by mistake or a duplicate? Delete it here. A cottage or room that already has bookings cannot be deleted,
+          so turn off &quot;Show on public site&quot; to hide it instead.
+        </p>
+        <DeleteUnitButton unitId={unit.id} unitName={unit.name} />
+      </div>
     </details>
   );
 }

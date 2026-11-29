@@ -175,6 +175,38 @@ export async function saveUnitAction(formData: FormData) {
   revalidatePath("/", "layout");
   redirect("/admin/units?saved=unit");
 }
+
+// Deleting is only allowed when no booking points at the unit. Bookings keep the unit's id without a database link,
+// so deleting a booked unit would leave old bookings and receipts with a missing name. Those units are hidden instead.
+export async function deleteUnitAction(formData: FormData) {
+  const admin = await getAdminContext();
+  if (!admin) redirect("/admin/login");
+
+  const id = readText(formData, "id", 64);
+  if (!id) redirect("/admin/units?error=unit");
+
+  const { data: oldRow, error: readError } = await admin.supabase.from("units").select("*").eq("id", id).maybeSingle();
+  if (readError || !oldRow) redirect("/admin/units?error=unit");
+
+  const { count, error: countError } = await admin.supabase
+    .from("bookings")
+    .select("id", { count: "exact", head: true })
+    .contains("unit_ids", [id]);
+  if (countError) redirect("/admin/units?error=unit");
+  if ((count ?? 0) > 0) redirect("/admin/units?error=unitInUse");
+
+  const { error } = await admin.supabase.from("units").delete().eq("id", id);
+  if (error) redirect("/admin/units?error=unit");
+  await removeUnusedUploads(admin.supabase, oldRow.photos, []);
+  try {
+    await logChange(admin.supabase, admin.userId, "units", id, oldRow as unknown as Json, {}, "deleted");
+  } catch {
+    // The unit is deleted; only its audit entry failed.
+  }
+  revalidatePath("/", "layout");
+  redirect("/admin/units?saved=unitDeleted");
+}
+
 export async function savePackageAction(formData: FormData) {
   const admin = await getAdminContext();
   if (!admin) redirect("/admin/login");

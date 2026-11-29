@@ -102,6 +102,105 @@ body:has(dialog.admin-modal[open]) {
   justify-content: flex-end;
 }
 
+/* Confirmation dialog (replaces the browser's confirm box) */
+.admin-confirm {
+  width: min(420px, calc(100vw - 32px));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 24px 70px rgb(8 40 38 / 35%);
+}
+.admin-confirm::backdrop {
+  background: rgb(8 40 38 / 60%);
+  backdrop-filter: blur(2px);
+}
+.admin-confirm-card {
+  padding: 24px 22px 18px;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.admin-confirm-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff3d6;
+  color: #8a5a00;
+  font-size: 22px;
+  font-weight: 1000;
+}
+.admin-confirm-icon-danger {
+  background: #fde8e6;
+  color: #b3261e;
+}
+.admin-confirm h2 {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 1000;
+}
+.admin-confirm p {
+  margin: 0;
+  color: #4a6663;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.admin-confirm-actions {
+  width: 100%;
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.admin-confirm-danger {
+  background: #b3261e;
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .admin-confirm-actions .button {
+    flex: 1;
+  }
+}
+
+/* Delete area at the bottom of a cottage or room card */
+.admin-unit-danger {
+  margin: 4px 16px 16px;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px dashed #e4b5b0;
+}
+.admin-unit-danger p {
+  margin: 0;
+  flex: 1 1 260px;
+  color: #6b5654;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.admin-unit-delete {
+  padding: 9px 16px;
+  border: 1px solid #e4b5b0;
+  border-radius: 12px;
+  background: #fde8e6;
+  color: #b3261e;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.admin-unit-delete:hover {
+  background: #f9d5d1;
+}
+
 /* Photo manager */
 .admin-photos {
   display: grid;

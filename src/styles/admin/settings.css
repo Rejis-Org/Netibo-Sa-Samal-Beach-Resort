@@ -1,0 +1,140 @@
+/* Resort settings: grouped sections, one row per setting, Save only active after a change. */
+.admin-settings {
+  display: grid;
+  gap: 18px;
+}
+.admin-settings-section {
+  border: 1px solid #d6e5e2;
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+}
+.admin-settings-head {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #e4eeeb;
+  background: #f4faf9;
+}
+.admin-settings-icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #dff1ee;
+  color: var(--ocean);
+}
+.admin-settings-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.admin-settings-head h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 1000;
+}
+.admin-settings-rows {
+  display: grid;
+}
+.admin-setting-row {
+  padding: 14px 20px;
+  display: grid;
+  grid-template-columns: minmax(170px, 250px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 20px;
+  border-top: 1px solid #edf4f2;
+  transition: background 0.15s ease;
+}
+.admin-setting-row:first-child {
+  border-top: 0;
+}
+.admin-setting-row[data-changed="true"] {
+  background: #f5fbfa;
+  box-shadow: inset 4px 0 0 var(--ocean);
+}
+.admin-setting-row-multiline {
+  align-items: start;
+}
+.admin-setting-row label {
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+.admin-setting-row-multiline label {
+  padding-top: 12px;
+}
+.admin-setting-row input,
+.admin-setting-row textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #c9ddd9;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--navy);
+  font:
+    700 15px Arial,
+    sans-serif;
+}
+.admin-setting-row textarea {
+  min-height: 84px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.admin-setting-row input:focus,
+.admin-setting-row textarea:focus {
+  outline: 3px solid rgb(19 123 114 / 22%);
+  border-color: var(--ocean);
+}
+.admin-setting-row input:disabled,
+.admin-setting-row textarea:disabled {
+  background: #f1f6f5;
+  color: #5f7773;
+}
+.admin-setting-save {
+  min-width: 104px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ocean);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.admin-setting-save:not(:disabled):hover {
+  background: #0f655f;
+}
+.admin-setting-save:disabled {
+  background: #e3ecea;
+  color: #8aa09d;
+  cursor: not-allowed;
+}
+.admin-setting-row-multiline .admin-setting-save {
+  margin-top: 1px;
+}
+@media (max-width: 760px) {
+  .admin-settings-head {
+    padding: 14px 16px;
+  }
+  .admin-setting-row {
+    padding: 14px 16px;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .admin-setting-row-multiline label {
+    padding-top: 0;
+  }
+  .admin-setting-save {
+    width: 100%;
+  }
+}

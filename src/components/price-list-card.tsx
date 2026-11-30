@@ -1,4 +1,5 @@
 import { UnitGallery } from "@/components/unit-gallery";
+import { FlashToasts } from "@/components/toast-stack";
 import { getTranslations } from "next-intl/server";
 import { getLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
@@ -17,7 +18,7 @@ export async function ResortCatalog({ mode }: ResortCatalogProps) {
   const isEmpty = units ? visibleUnits.length === 0 && entranceFees.length === 0 : packages.length === 0;
   return (
     <div className="catalog-stack">
-      {source === "error" && <p className="catalog-data-message">{t("databaseError")}</p>}
+      {source === "error" && <FlashToasts items={[{ id: "catalog-error", tone: "warning", message: t("databaseError") }]} closeLabel={t("closeNotice")} />}
       {source === "database" && isEmpty && <p className="catalog-data-message">{t("empty")}</p>}
       {!units && packages.length > 0 && (
         <section className="catalog-section" aria-labelledby="exclusive-packages-title">

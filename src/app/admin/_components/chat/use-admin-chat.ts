@@ -5,6 +5,10 @@ import type { Database } from "@/lib/supabase/database.types";
 type Conversation = Database["public"]["Tables"]["conversations"]["Row"];
 type ChatMessage = Database["public"]["Tables"]["messages"]["Row"];
 
+// These two are shown as yellow warnings (the chat still works); every other chat error is red.
+export const READ_RECEIPT_WARNING = "The messages loaded, but read receipts could not be updated.";
+export const REALTIME_WARNING = "Live updates are disconnected. Check the Supabase Realtime publication.";
+
 export function useAdminChat() {
   const supabase = useMemo(() => createSupabaseBrowserClient(), []);
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -56,7 +60,7 @@ export function useAdminChat() {
       setMessages(data ?? []);
       setMessagesLoading(false);
       const { error: readError } = await supabase.rpc("mark_messages_read", { p_conversation_id: conversationId });
-      if (readError) setError("The messages loaded, but read receipts could not be updated.");
+      if (readError) setError(READ_RECEIPT_WARNING);
     },
     [supabase],
   );
@@ -82,7 +86,7 @@ export function useAdminChat() {
       })
       .subscribe((status) => {
         if (status === "CHANNEL_ERROR" || status === "TIMED_OUT")
-          setError("Live updates are disconnected. Check the Supabase Realtime publication.");
+          setError(REALTIME_WARNING);
       });
     return () => {
       void supabase.removeChannel(channel);
@@ -151,5 +155,6 @@ export function useAdminChat() {
     transcript,
     sendReply,
     selectConversation,
+    dismissError: () => setError(""),
   };
 }

@@ -1,8 +1,9 @@
 "use client";
 
+import { ToastStack, type ToastItem } from "@/components/toast-stack";
 import { ChatThread } from "./chat-thread";
 import { ConversationList } from "./conversation-list";
-import { useAdminChat } from "./use-admin-chat";
+import { READ_RECEIPT_WARNING, REALTIME_WARNING, useAdminChat } from "./use-admin-chat";
 
 export function AdminChatInbox() {
   const {
@@ -20,15 +21,22 @@ export function AdminChatInbox() {
     transcript,
     sendReply,
     selectConversation,
+    dismissError,
   } = useAdminChat();
+
+  const toasts: ToastItem[] = error
+    ? [
+        {
+          id: "chat-error",
+          tone: error === READ_RECEIPT_WARNING || error === REALTIME_WARNING ? "warning" : "error",
+          message: error,
+        },
+      ]
+    : [];
 
   return (
     <div className="admin-chat-inbox">
-      {error && (
-        <p className="admin-message admin-message-error" role="alert">
-          {error}
-        </p>
-      )}
+      <ToastStack items={toasts} onDismiss={dismissError} />
       <div className="admin-chat-layout">
         <ConversationList
           conversations={conversations}

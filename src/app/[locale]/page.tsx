@@ -24,7 +24,7 @@ export default async function HomePage() {
         <div className="highlight-grid">
           <article className="highlight-card highlight-card-event">
             <div className="highlight-photo">
-              <Image src="/images/mapitag-function-hall/mapitag-function-hall-02-landscape.jpg" alt="" fill sizes="(max-width: 740px) 100vw, 600px" />
+              <Image src="/images/home/function-hall.jpg" alt="" fill sizes="(max-width: 740px) 100vw, 600px" />
             </div>
             <div className="highlight-body">
               <p className="eyebrow highlight-kicker"><span className="highlight-mark" aria-hidden="true"><SunIcon size={18} /></span>{t("eventKicker")}</p>
@@ -35,7 +35,7 @@ export default async function HomePage() {
           </article>
           <article className="highlight-card highlight-card-stay">
             <div className="highlight-photo">
-              <Image src="/images/cottage/cottage-05-landscape.jpg" alt="" fill sizes="(max-width: 740px) 100vw, 280px" />
+              <Image src="/images/home/cottage.jpg" alt="" fill sizes="(max-width: 740px) 100vw, 280px" />
             </div>
             <div className="highlight-body">
               <p className="eyebrow highlight-kicker"><span className="highlight-mark" aria-hidden="true"><HomeIcon size={18} /></span>{t("stayKicker")}</p>
@@ -46,7 +46,7 @@ export default async function HomePage() {
           </article>
           <article className="highlight-card highlight-card-store">
             <div className="highlight-photo">
-              <Image src="/images/canteen/canteen-01-landscape.jpg" alt="" fill sizes="(max-width: 740px) 100vw, 280px" />
+              <Image src="/images/home/canteen.jpg" alt="" fill sizes="(max-width: 740px) 100vw, 280px" />
             </div>
             <div className="highlight-body">
               <p className="eyebrow highlight-kicker"><span className="highlight-mark" aria-hidden="true"><UtensilsIcon size={18} /></span>{t("storeKicker")}</p>

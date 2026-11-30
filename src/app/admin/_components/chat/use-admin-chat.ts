@@ -13,6 +13,7 @@ export function useAdminChat() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(true);
+  const [messagesLoading, setMessagesLoading] = useState(false);
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const transcript = useRef<HTMLDivElement>(null);
@@ -49,9 +50,11 @@ export function useAdminChat() {
         .order("created_at");
       if (loadError) {
         setError("Could not load this conversation.");
+        setMessagesLoading(false);
         return;
       }
       setMessages(data ?? []);
+      setMessagesLoading(false);
       const { error: readError } = await supabase.rpc("mark_messages_read", { p_conversation_id: conversationId });
       if (readError) setError("The messages loaded, but read receipts could not be updated.");
     },
@@ -127,6 +130,7 @@ export function useAdminChat() {
   function selectConversation(id: string) {
     setSelectedId(id);
     setMessages([]);
+    setMessagesLoading(true);
     setError("");
   }
 
@@ -138,6 +142,7 @@ export function useAdminChat() {
     selectedId,
     selected,
     messages,
+    messagesLoading,
     draft,
     setDraft,
     loading,

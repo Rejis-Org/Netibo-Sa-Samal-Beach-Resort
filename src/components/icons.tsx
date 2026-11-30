@@ -30,6 +30,9 @@ export const ChevronRightIcon = (props: IconProps) => <Svg {...props}><path d="m
 export const CloseIcon = (props: IconProps) => <Svg {...props}><path d="M18 6 6 18" /><path d="m6 6 12 12" /></Svg>;
 export const MenuIcon = (props: IconProps) => <Svg {...props}><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></Svg>;
 export const CheckIcon = (props: IconProps) => <Svg {...props}><path d="M20 6 9 17l-5-5" /></Svg>;
+export const CheckCheckIcon = (props: IconProps) => <Svg {...props}><path d="M18 6 7 17l-5-5" /><path d="m22 10-7.5 7.5L13 16" /></Svg>;
+export const UserIcon = (props: IconProps) => <Svg {...props}><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></Svg>;
+export const SendIcon = (props: IconProps) => <Svg {...props}><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></Svg>;
 export const ChatIcon = (props: IconProps) => <Svg {...props}><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></Svg>;
 export const CalendarIcon = (props: IconProps) => <Svg {...props}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" /></Svg>;
 export const HomeIcon = (props: IconProps) => <Svg {...props}><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></Svg>;

@@ -11,6 +11,7 @@ export function AdminChatInbox() {
     selectedId,
     selected,
     messages,
+    messagesLoading,
     draft,
     setDraft,
     loading,
@@ -39,6 +40,7 @@ export function AdminChatInbox() {
         <ChatThread
           selected={selected}
           messages={messages}
+          messagesLoading={messagesLoading}
           draft={draft}
           setDraft={setDraft}
           sending={sending}

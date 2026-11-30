@@ -3,6 +3,7 @@
 import { createManualBookingAction } from "@/app/admin/_actions/bookings";
 import { peso } from "@/app/admin/_lib/format";
 import { CorkageRows } from "@/app/admin/_components/bookings/corkage-rows";
+import { AnimatedDetails } from "@/app/admin/_components/ui/animated-details";
 import { UnitPicker } from "@/app/admin/_components/bookings/unit-picker";
 import { useManualBooking, type ManualBookingProps } from "@/app/admin/_components/bookings/use-manual-booking";
 
@@ -40,11 +41,15 @@ export function ManualBookingForm(props: ManualBookingProps) {
   } = useManualBooking(props);
 
   return (
-    <details className="admin-edit-card" open={walkIn || undefined}>
-      <summary>
-        <span>{walkIn ? "Add a walk-in" : "Add a booking by hand"}</span>
-        <span>{walkIn ? "Booked and checked in now" : "For phone and Messenger bookings"}</span>
-      </summary>
+    <AnimatedDetails
+      defaultOpen={walkIn}
+      summary={
+        <>
+          <span>{walkIn ? "Add a walk-in" : "Add a booking by hand"}</span>
+          <span>{walkIn ? "Booked and checked in now" : "For phone and Messenger bookings"}</span>
+        </>
+      }
+    >
       <form action={createManualBookingAction} className="admin-form admin-editor-form">
         <input type="hidden" name="kind" value={kind} />
         {walkIn && (
@@ -202,6 +207,6 @@ export function ManualBookingForm(props: ManualBookingProps) {
           {walkIn ? "Save and check in" : "Save booking"}
         </button>
       </form>
-    </details>
+    </AnimatedDetails>
   );
 }

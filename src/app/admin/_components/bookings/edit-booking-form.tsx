@@ -1,6 +1,7 @@
 import type { Database } from "@/lib/supabase/database.types";
 import { normalizeCorkageItems } from "@/lib/pricing";
 import { editBookingAction } from "@/app/admin/_actions/bookings";
+import { AnimatedDetails } from "@/app/admin/_components/ui/animated-details";
 import { CorkageRows } from "./corkage-rows";
 import { corkageRows } from "./corkage-rows-data";
 
@@ -8,11 +9,15 @@ type Booking = Database["public"]["Tables"]["bookings"]["Row"];
 
 export function EditBookingForm({ booking }: { booking: Booking }) {
   return (
-    <details className="admin-edit-card admin-booking-edit">
-      <summary>
-        <span>Edit details and price</span>
-        <span>{booking.total_overridden ? "Total set by hand" : "Total from price list"}</span>
-      </summary>
+    <AnimatedDetails
+      className="admin-booking-edit"
+      summary={
+        <>
+          <span>Edit details and price</span>
+          <span>{booking.total_overridden ? "Total set by hand" : "Total from price list"}</span>
+        </>
+      }
+    >
       <form action={editBookingAction} className="admin-form admin-editor-form">
         <input type="hidden" name="booking_id" value={booking.id} />
         <label>
@@ -63,6 +68,6 @@ export function EditBookingForm({ booking }: { booking: Booking }) {
           Save changes
         </button>
       </form>
-    </details>
+    </AnimatedDetails>
   );
 }

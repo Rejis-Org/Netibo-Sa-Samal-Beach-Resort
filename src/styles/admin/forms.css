@@ -37,6 +37,9 @@
 .admin-edit-card[open] summary::after {
   content: "−";
 }
+.admin-edit-card[data-closing] summary::after {
+  content: "+";
+}
 .admin-edit-card summary span:nth-child(2) {
   margin-left: auto;
   color: #5f7773;

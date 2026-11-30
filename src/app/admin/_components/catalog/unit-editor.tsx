@@ -1,17 +1,21 @@
 import type { Database } from "@/lib/supabase/database.types";
 import { saveUnitAction } from "@/app/admin/_actions/catalog";
 import { DeleteUnitButton } from "./delete-unit-button";
+import { AnimatedDetails } from "@/app/admin/_components/ui/animated-details";
 import { UnitFormFields } from "./unit-form-fields";
 
 type Unit = Database["public"]["Tables"]["units"]["Row"];
 
 export function UnitEditor({ unit }: { unit: Unit }) {
   return (
-    <details className="admin-edit-card">
-      <summary>
-        <span>{unit.name}</span>
-        <span>{unit.active ? "Visible on site" : "Hidden"}</span>
-      </summary>
+    <AnimatedDetails
+      summary={
+        <>
+          <span>{unit.name}</span>
+          <span>{unit.active ? "Visible on site" : "Hidden"}</span>
+        </>
+      }
+    >
       <form action={saveUnitAction} className="admin-form admin-editor-form">
         <input type="hidden" name="id" value={unit.id} />
         <UnitFormFields unit={unit} photoFolder={unit.id} />
@@ -26,6 +30,6 @@ export function UnitEditor({ unit }: { unit: Unit }) {
         </p>
         <DeleteUnitButton unitId={unit.id} unitName={unit.name} />
       </div>
-    </details>
+    </AnimatedDetails>
   );
 }

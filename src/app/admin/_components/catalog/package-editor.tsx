@@ -1,5 +1,6 @@
 import type { Database, Json } from "@/lib/supabase/database.types";
 import { savePackageAction } from "@/app/admin/_actions/catalog";
+import { AnimatedDetails } from "@/app/admin/_components/ui/animated-details";
 import { Field } from "./field";
 
 type Package = Database["public"]["Tables"]["packages"]["Row"];
@@ -14,11 +15,14 @@ function localized(value: Json, key: string) {
 
 export function PackageEditor({ item }: { item: Package }) {
   return (
-    <details className="admin-edit-card">
-      <summary>
-        <span>{localized(item.name, "en") || item.slug}</span>
-        <span>{item.active ? "Visible on site" : "Hidden"}</span>
-      </summary>
+    <AnimatedDetails
+      summary={
+        <>
+          <span>{localized(item.name, "en") || item.slug}</span>
+          <span>{item.active ? "Visible on site" : "Hidden"}</span>
+        </>
+      }
+    >
       <form action={savePackageAction} className="admin-form admin-editor-form">
         <input type="hidden" name="id" value={item.id} />
         <label>
@@ -83,6 +87,6 @@ export function PackageEditor({ item }: { item: Package }) {
           Save {localized(item.name, "en") || item.slug}
         </button>
       </form>
-    </details>
+    </AnimatedDetails>
   );
 }

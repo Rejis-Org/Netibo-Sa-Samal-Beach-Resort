@@ -3,6 +3,7 @@ import { getDailyReport } from "@/lib/daily-report-data";
 import { closeDayAction } from "@/app/admin/_actions/reports";
 import { requireAdmin } from "@/app/admin/_lib/require-admin";
 import { AdminPageFrame } from "@/app/admin/_components/ui/admin-page-frame";
+import { FlashToasts, type ToastItem } from "@/components/toast-stack";
 import { ReportBookingsTable } from "@/app/admin/_components/reports/report-bookings-table";
 import { ReportSales } from "@/app/admin/_components/reports/report-sales";
 import { ReportSummary } from "@/app/admin/_components/reports/report-summary";
@@ -30,23 +31,33 @@ export default async function DailyReportPage({ searchParams }: Props) {
   const date = validDate(dateParam) ? dateParam : today;
   const result = await getDailyReport(admin.supabase, date);
 
+  const toasts: ToastItem[] = [];
+  if (saved) {
+    toasts.push({ id: "saved", tone: "success", message: "The day was closed and saved.", clear: ["saved"] });
+  }
+  if (error) {
+    toasts.push({
+      id: "error",
+      tone: "error",
+      message: "That report could not be saved. Check the date and try again.",
+      clear: ["error"],
+    });
+  }
+  if (!result) {
+    toasts.push({
+      id: "load-failed",
+      tone: "error",
+      message: "Could not load this report. Confirm that the latest supabase/schema.sql has been run.",
+    });
+  }
+
   return (
     <AdminPageFrame section="reports" wide>
+      <FlashToasts items={toasts} />
       <div className="report-page">
-        {saved && <p className="admin-message admin-message-success no-print">The day was closed and saved.</p>}
-        {error && (
-          <p className="admin-message admin-message-error no-print">
-            That report could not be saved. Check the date and try again.
-          </p>
-        )}
-
         <ReportToolbar date={date} />
 
-        {!result ? (
-          <p className="admin-message admin-message-error">
-            Could not load this report. Confirm that the latest <code>supabase/schema.sql</code> has been run.
-          </p>
-        ) : (
+        {!result ? null : (
           <>
             <ReportSummary result={result} date={date} today={today} />
 

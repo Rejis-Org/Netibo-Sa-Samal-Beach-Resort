@@ -1,0 +1,131 @@
+/* Floating toasts, shared by the public site and the admin. They overlap the page instead of pushing it down. */
+.toast-stack {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  right: 16px;
+  z-index: 2000;
+  width: min(440px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 14px 6px 14px 14px;
+  border: 1px solid;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgb(11 42 52 / 8%),
+    0 12px 32px rgb(11 42 52 / 16%);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  animation: toast-in 0.22s ease-out;
+}
+/* The icon sits in a solid round badge; its color tells the message type at a glance. */
+.toast-icon {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  box-sizing: border-box;
+  flex: none;
+  border-radius: 50%;
+  color: #fff;
+}
+.toast-body {
+  margin: 0;
+  min-width: 0;
+  padding-block: 4px;
+  overflow-wrap: anywhere;
+}
+.toast-link {
+  display: inline-block;
+  padding-block: 4px;
+  color: inherit;
+  font-weight: 900;
+  text-decoration: underline;
+}
+/* 44px is the smallest comfortable touch target, so the close button is easy to hit on a phone. */
+.toast-close {
+  width: 44px;
+  height: 44px;
+  margin-block: -6px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.toast-close:hover {
+  background: rgb(0 0 0 / 7%);
+  opacity: 1;
+}
+.toast-close:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+  opacity: 1;
+}
+.toast-success {
+  border-color: #c6e6d3;
+  background: #f1faf4;
+  color: #145c35;
+}
+.toast-success .toast-icon {
+  background: #2f9e5b;
+}
+.toast-warning {
+  border-color: #f2dda0;
+  background: #fffaea;
+  color: #5a4509;
+}
+.toast-warning .toast-icon {
+  background: #f2b705;
+  color: #3d2f00;
+}
+.toast-error {
+  border-color: #f3cdc3;
+  background: #fff5f2;
+  color: #85301d;
+}
+.toast-error .toast-icon {
+  background: #d9482c;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 640px) {
+  .toast-stack {
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    right: 10px;
+    left: 10px;
+    width: auto;
+  }
+  .toast {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+@media print {
+  .toast-stack {
+    display: none;
+  }
+}

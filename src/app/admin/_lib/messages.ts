@@ -1,3 +1,5 @@
+import type { ToastItem } from "@/components/toast-stack";
+
 export const errorMessages: Record<string, string> = {
   unit: "Please check the unit fields and try saving again.",
   unitInUse:
@@ -31,3 +33,54 @@ export const savedMessages: Record<string, string> = {
 };
 
 export type Flash = { error?: string; saved?: string; receipt?: string };
+
+// Yellow warnings: the admin needs to fix an input or a rule stopped the action. Everything else that fails is red.
+const warningErrors = new Set([
+  "unit",
+  "package",
+  "settings",
+  "access",
+  "deadline",
+  "conflict",
+  "blockedExists",
+  "blockedConflict",
+  "extendConflict",
+  "alreadyIn",
+  "price",
+]);
+
+function lookup(messages: Record<string, string>, key: string) {
+  return Object.hasOwn(messages, key) ? messages[key] : undefined;
+}
+
+/** The floating messages for a page: what was just saved, what went wrong, and a failed data load. */
+export function flashToasts(flash: Flash | undefined, loadFailed?: boolean): ToastItem[] {
+  const items: ToastItem[] = [];
+  if (flash?.saved) {
+    const receiptId = flash.receipt && /^[0-9a-f-]{36}$/i.test(flash.receipt) ? flash.receipt : null;
+    items.push({
+      id: `saved:${flash.saved}`,
+      tone: "success",
+      message: lookup(savedMessages, flash.saved) ?? "Changes saved. The public pages now show the latest catalog.",
+      link: receiptId ? { href: `/admin/receipt/${receiptId}`, label: "Open the receipt" } : undefined,
+      clear: ["saved", "receipt"],
+    });
+  }
+  if (flash?.error) {
+    items.push({
+      id: `error:${flash.error}`,
+      tone: warningErrors.has(flash.error) ? "warning" : "error",
+      message:
+        lookup(errorMessages, flash.error) ?? "Something went wrong. Try again or check the database connection.",
+      clear: ["error"],
+    });
+  }
+  if (loadFailed) {
+    items.push({
+      id: "load-failed",
+      tone: "error",
+      message: "Could not load resort data. Confirm that `supabase/schema.sql` has been run in this project.",
+    });
+  }
+  return items;
+}

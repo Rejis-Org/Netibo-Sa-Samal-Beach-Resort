@@ -60,7 +60,6 @@ The public pages read active units and packages through Supabase's publishable k
 - `src/lib/catalog-data.ts`: live public catalog reads with fallback
 - `src/lib/supabase/`: typed public and authenticated Supabase clients and role checks
 - `src/i18n/`: locale routing and request configuration
-- `public/netibo-brand-from-ad.webp`: wordmark crop from the supplied Facebook ad; replace it with the original logo when received
 - `public/facebook-price-list.webp`: optimized copy of the supplied Facebook price list
 - `messages/`: English, Tagalog, and Cebuano interface text; machine-drafted translations are marked for native review
 - `supabase/schema.sql`: one-shot complete app schema and seed data

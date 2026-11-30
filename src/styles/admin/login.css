@@ -60,3 +60,79 @@
 .admin-setup-card .button {
   margin-top: 10px;
 }
+
+/* Wrong email or password: both fields turn red until the admin edits them again. */
+.admin-form label.admin-field-invalid {
+  color: #b42318;
+}
+.admin-form label.admin-field-invalid input:not([type="checkbox"]) {
+  border-color: #d92d20;
+  background: #fff6f5;
+  animation: login-shake 0.32s ease-in-out;
+}
+.admin-form label.admin-field-invalid input:focus {
+  outline-color: rgb(217 45 32 / 22%);
+  border-color: #d92d20;
+}
+.admin-field-error {
+  margin: -4px 0 0;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid #f4b8b2;
+  border-radius: 10px;
+  background: #fff1f0;
+  color: #b42318;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.admin-field-error svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* Signing in: the button shows a spinner and the fields are locked so nothing changes mid-request. */
+.admin-login-form .button.is-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0.85;
+  cursor: progress;
+}
+.admin-login-form input[readonly] {
+  background: #f1f6f5;
+  cursor: progress;
+}
+.login-spinner {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 2px solid rgb(255 255 255 / 40%);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: login-spin 0.7s linear infinite;
+}
+@keyframes login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes login-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-spinner {
+    animation-duration: 1.6s;
+  }
+  .admin-form label.admin-field-invalid input:not([type="checkbox"]) {
+    animation: none;
+  }
+}

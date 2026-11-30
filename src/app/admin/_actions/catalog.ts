@@ -12,10 +12,9 @@ const PHOTO_BUCKET_PATH = "/storage/v1/object/public/unit-photos/";
 
 export type CreateUnitState = { error?: string; saved?: boolean } | null;
 
-// Photos must be a file shipped with the site (/images/...) or an upload in our own storage bucket.
-// Anything else is dropped, because the public page only loads images from those two places.
+// Photos must be an upload in our own storage bucket. Anything else is dropped.
 function allowedPhotoPrefixes() {
-  const prefixes = ["/images/"];
+  const prefixes: string[] = [];
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (supabaseUrl) prefixes.push(`${supabaseUrl.replace(/\/+$/, "")}${PHOTO_BUCKET_PATH}`);
   return prefixes;

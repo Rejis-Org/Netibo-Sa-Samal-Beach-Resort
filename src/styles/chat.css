@@ -31,6 +31,15 @@
 .site-chat-booking dt, .admin-chat-booking dt { color: #647f7b; font-weight: 700; }
 .site-chat-booking dd, .admin-chat-booking dd { margin: 0; color: var(--navy); font-weight: 900; text-align: right; overflow-wrap: anywhere; }
 
+@media (max-width: 740px) {
+  .site-chat-launcher { right: auto; bottom: auto; left: calc(100% - 50px); top: clamp(80px, calc(var(--dock-ratio, .5) * 100dvh - 29px), calc(100dvh - 74px - env(safe-area-inset-bottom))); width: 50px; min-width: 50px; height: 58px; border-radius: 20px 0 0 20px; box-shadow: -4px 6px 18px rgb(12 59 56 / 22%); cursor: grab; touch-action: none; transition: left .28s cubic-bezier(.22, 1, .36, 1), top .28s cubic-bezier(.22, 1, .36, 1), opacity .2s ease, transform .2s ease; }
+  .site-chat-launcher:active { cursor: grabbing; }
+  .site-chat-launcher.site-chat-dock-left { left: 0; border-radius: 0 20px 20px 0; box-shadow: 4px 6px 18px rgb(12 59 56 / 22%); }
+  .site-chat-launcher.site-chat-dragging { border-radius: 999px; box-shadow: 0 12px 30px rgb(12 59 56 / 32%); transform: scale(1.08); transition: none; }
+  .site-chat-open .site-chat-launcher { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(.9); }
+  .site-chat-panel { bottom: 12px; }
+}
+
 @media (max-width: 390px) {
   .site-chat-panel { height: min(590px, calc(100dvh - 24px)); }
   .site-chat-profile { grid-template-columns: 1fr; }

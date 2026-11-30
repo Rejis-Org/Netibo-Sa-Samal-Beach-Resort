@@ -32,7 +32,7 @@ export default async function AdminAvailabilityPage({ searchParams }: PageProps)
   const loadFailed = Boolean(units.error || bookings.error || blocked.error);
 
   return (
-    <AdminPageFrame section="availability" flash={{ error, saved }} loadFailed={loadFailed}>
+    <AdminPageFrame section="availability" flash={{ error, saved }} loadFailed={loadFailed} wide>
       <AvailabilityGrid
         units={units.data ?? []}
         bookings={withLiveStatus(bookings.data ?? [])}

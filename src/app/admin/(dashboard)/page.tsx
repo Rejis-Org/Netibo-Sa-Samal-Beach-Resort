@@ -72,7 +72,7 @@ export default async function AdminOverviewPage({ searchParams }: PageProps) {
   const blockedDates = blocked.data ?? [];
 
   return (
-    <AdminPageFrame section="overview" flash={{ error, saved, receipt }} loadFailed={loadFailed}>
+    <AdminPageFrame section="overview" flash={{ error, saved, receipt }} loadFailed={loadFailed} wide>
       <SummaryCards
         pendingBookings={pendingBookings}
         awaitingCount={awaitingCount}

@@ -40,7 +40,7 @@ export default async function AdminBookingsPage({ searchParams }: PageProps) {
   const closedDates = (blocked.data ?? []).map((item) => item.date);
 
   return (
-    <AdminPageFrame section="bookings" flash={{ error, saved, receipt }} loadFailed={loadFailed}>
+    <AdminPageFrame section="bookings" flash={{ error, saved, receipt }} loadFailed={loadFailed} wide>
       {options && <ManualBookingForm {...manualBookingFormProps(options, unitAvailability.data, today)} />}
       <div className="admin-booking-list">
         {bookingList.length === 0 && <p className="admin-empty-state">No booking requests yet.</p>}

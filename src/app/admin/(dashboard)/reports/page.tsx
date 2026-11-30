@@ -31,7 +31,7 @@ export default async function DailyReportPage({ searchParams }: Props) {
   const result = await getDailyReport(admin.supabase, date);
 
   return (
-    <AdminPageFrame section="reports">
+    <AdminPageFrame section="reports" wide>
       <div className="report-page">
         {saved && <p className="admin-message admin-message-success no-print">The day was closed and saved.</p>}
         {error && (

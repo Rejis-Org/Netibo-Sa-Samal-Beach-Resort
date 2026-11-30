@@ -1,0 +1,209 @@
+.admin-main {
+  width: 100%;
+  max-width: 1760px;
+  margin-inline: auto;
+}
+.admin-content,
+.admin-content:has(> .report-page),
+.admin-skeleton {
+  max-width: none;
+}
+
+.admin-edit-card {
+  container-type: inline-size;
+}
+@container (min-width: 1100px) {
+  .admin-editor-form {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 981px) {
+    .admin-page-header {
+    min-height: 120px;
+  }
+  .admin-page-header-side span {
+    font-size: 13px;
+  }
+  .admin-page-header-side p {
+    font-size: 14px;
+  }
+
+    .admin-form label {
+    font-size: 14px;
+  }
+  .admin-form input:not([type="checkbox"]),
+  .admin-form select,
+  .admin-form textarea {
+    min-height: 46px;
+    font-size: 15px;
+  }
+  .admin-help {
+    font-size: 13.5px;
+  }
+  .admin-edit-card summary {
+    min-height: 68px;
+    padding: 14px 22px;
+    font-size: 17px;
+  }
+  .admin-edit-card summary span:nth-child(2) {
+    font-size: 13px;
+  }
+  .admin-editor-form {
+    padding: 22px;
+    gap: 16px 20px;
+  }
+  .admin-unit-picker legend {
+    font-size: 14px;
+  }
+
+  .admin-booking-card,
+  .admin-empty-state {
+    padding: 22px;
+  }
+  .admin-empty-state {
+    font-size: 15px;
+  }
+  .admin-booking-heading .eyebrow {
+    font-size: 12px;
+  }
+  .admin-booking-heading h3 {
+    font-size: 24px;
+  }
+  .admin-booking-heading p:not(.eyebrow) {
+    font-size: 14px;
+  }
+  .booking-status {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  .admin-booking-details {
+    font-size: 14px;
+  }
+  .admin-booking-details strong {
+    font-size: 18px;
+  }
+  .admin-booking-notes {
+    font-size: 14px;
+  }
+  .admin-receipt-link {
+    font-size: 14px;
+  }
+
+    .admin-summary-grid a,
+  .admin-content .admin-summary-grid article {
+    min-height: 132px;
+    padding: 22px 24px;
+  }
+  .admin-summary-grid span {
+    font-size: 14px;
+  }
+  .admin-summary-grid strong {
+    font-size: 38px;
+  }
+  .admin-summary-grid strong small {
+    font-size: 17px;
+  }
+  .admin-summary-grid em {
+    font-size: 13px;
+  }
+  .admin-panel {
+    padding: 24px;
+  }
+  .admin-panel-heading h2 {
+    font-size: 20px;
+  }
+  .admin-panel-heading a {
+    font-size: 14px;
+  }
+  .admin-panel .admin-empty-state {
+    font-size: 14px;
+  }
+  .admin-mini-list strong,
+  .admin-mini-list b {
+    font-size: 16px;
+  }
+  .admin-mini-list div span {
+    font-size: 14px;
+  }
+  .admin-quick-actions a {
+    min-height: 56px;
+    font-size: 15px;
+  }
+
+    .admin-grid {
+    font-size: 13.5px;
+  }
+  .admin-grid-weekday {
+    font-size: 12px;
+  }
+  .admin-grid-nav {
+    font-size: 14px;
+  }
+  .admin-grid-range {
+    font-size: 15px;
+  }
+  .admin-grid-legend-title {
+    font-size: 14px;
+  }
+  .admin-grid-legend ul {
+    font-size: 14px;
+  }
+
+    .admin-settings-head h2 {
+    font-size: 20px;
+  }
+  .admin-setting-row {
+    grid-template-columns: minmax(180px, 240px) minmax(0, 620px) auto;
+    justify-content: start;
+  }
+  .admin-setting-row label {
+    font-size: 16px;
+  }
+  .admin-setting-row input,
+  .admin-setting-row textarea {
+    font-size: 16px;
+  }
+  .admin-setting-save {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 641px) {
+  .admin-editor-form > .button.admin-field-wide {
+    justify-self: end;
+    width: auto;
+    min-width: 200px;
+    padding-inline: 32px;
+  }
+}
+
+.admin-unit-picker {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 4px 16px;
+}
+.admin-unit-picker > :not(.admin-checkbox) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1700px) {
+  .admin-settings {
+    display: block;
+    columns: 2;
+    column-gap: 18px;
+  }
+  .admin-settings-section {
+    margin-bottom: 18px;
+    break-inside: avoid;
+  }
+  .admin-setting-row {
+    grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) auto;
+  }
+}
+
+.admin-booking-list > .admin-editor-form {
+  border: 1px solid #d6e5e2;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 15px rgb(12 59 56 / 4%);
+}

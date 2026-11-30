@@ -7,7 +7,7 @@ export const metadata = { title: "Live chats" };
 export default async function AdminChatsPage() {
   await requireAdmin();
   return (
-    <AdminPageFrame section="chats">
+    <AdminPageFrame section="chats" wide>
       <AdminChatInbox />
     </AdminPageFrame>
   );

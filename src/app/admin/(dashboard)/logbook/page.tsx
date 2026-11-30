@@ -71,7 +71,7 @@ export default async function AdminLogbookPage({ searchParams }: PageProps) {
   });
 
   return (
-    <AdminPageFrame section="logbook" flash={{ error, saved }} loadFailed={loadFailed}>
+    <AdminPageFrame section="logbook" flash={{ error, saved }} loadFailed={loadFailed} wide>
       {options && <ManualBookingForm walkIn {...manualBookingFormProps(options, unitAvailability.data, today)} />}
       <Logbook inResort={inResort} expected={expected} leftToday={leftToday} today={today} />
     </AdminPageFrame>

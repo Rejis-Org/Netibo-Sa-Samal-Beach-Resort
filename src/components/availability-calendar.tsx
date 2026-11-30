@@ -15,6 +15,7 @@ type CalendarProps = {
   rangeEnd?: string;
   /** Let closed/exclusive days be tapped (used to inspect a day rather than pick it). */
   allowUnavailable?: boolean;
+  fitWeeks?: boolean;
   onSelect?: (date: string) => void;
   reserveType?: "exclusive" | "walk-in";
   selectable?: boolean;
@@ -38,7 +39,7 @@ function dateValue(date: Date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
-export function AvailabilityCalendar({ days, locale, minDate, maxDate, selectedDate, rangeEnd, allowUnavailable = false, onSelect, reserveType = "walk-in", selectable = false, labels }: CalendarProps) {
+export function AvailabilityCalendar({ days, locale, minDate, maxDate, selectedDate, rangeEnd, allowUnavailable = false, fitWeeks = false, onSelect, reserveType = "walk-in", selectable = false, labels }: CalendarProps) {
   const [month, setMonth] = useState(() => {
     const today = parseDate(minDate);
     return new Date(today.getFullYear(), today.getMonth(), 1, 12);
@@ -49,7 +50,9 @@ export function AvailabilityCalendar({ days, locale, minDate, maxDate, selectedD
   const monthStart = new Date(month.getFullYear(), month.getMonth(), 1, 12);
   const gridStart = new Date(monthStart);
   gridStart.setDate(1 - monthStart.getDay());
-  const gridDays = Array.from({ length: 42 }, (_, index) => {
+  const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  const weekCount = fitWeeks ? Math.ceil((monthStart.getDay() + daysInMonth) / 7) : 6;
+  const gridDays = Array.from({ length: weekCount * 7 }, (_, index) => {
     const date = new Date(gridStart);
     date.setDate(gridStart.getDate() + index);
     return date;
@@ -70,7 +73,7 @@ export function AvailabilityCalendar({ days, locale, minDate, maxDate, selectedD
         <h3>{monthFormatter.format(month)}</h3>
         <button type="button" className="calendar-month-button" aria-label={labels.nextMonth} disabled={!canGoForward} onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1, 12))}><ChevronRightIcon size={20} /></button>
       </div>
-      <div className="calendar-grid" role="grid" aria-label={monthFormatter.format(month)}>
+      <div key={dateValue(monthStart)} className="calendar-grid" role="grid" aria-label={monthFormatter.format(month)}>
         {weekdays.map((weekday, index) => <span role="columnheader" className="calendar-weekday" key={`${weekday}-${index}`}>{weekday}</span>)}
         {gridDays.map((date) => {
           const value = dateValue(date);
@@ -87,6 +90,7 @@ export function AvailabilityCalendar({ days, locale, minDate, maxDate, selectedD
             "calendar-day",
             !inMonth && "calendar-day-outside",
             state && `calendar-day-${state}`,
+            value === minDate && "calendar-day-today",
             isSelected && "calendar-day-selected",
             inRange && "calendar-day-in-range",
             disabled && "calendar-day-disabled",
@@ -96,6 +100,7 @@ export function AvailabilityCalendar({ days, locale, minDate, maxDate, selectedD
               key={value}
               type="button"
               className={className}
+              data-state={state ?? "available"}
               aria-label={`${new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(date)}: ${stateLabel}`}
               aria-pressed={isSelected}
               disabled={disabled}

@@ -66,6 +66,9 @@ export function SiteHeader() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="mobile-nav-inner page-container">
+              <Link href="/" aria-current={isActive("/") ? "page" : undefined} onClick={() => setMenuOpen(false)}>
+                {t("home")}
+              </Link>
               {links.map((link) => (
                 <Link
                   key={link.href}
@@ -76,6 +79,9 @@ export function SiteHeader() {
                   {t(link.key)}
                 </Link>
               ))}
+              <Link className="mobile-book-link" href="/book" onClick={() => setMenuOpen(false)}>
+                {actions("book")}
+              </Link>
             </div>
           </motion.nav>
         )}

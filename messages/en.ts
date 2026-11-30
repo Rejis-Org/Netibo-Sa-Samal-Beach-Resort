@@ -1,6 +1,6 @@
 const messages = {
   navigation: {
-    label: "Main navigation", packages: "Packages", stay: "Cottages & rooms", schedule: "Availability", findUs: "Find us", store: "Store & bar", contact: "Contact",
+    label: "Main navigation", home: "Home", packages: "Packages", stay: "Cottages & rooms", schedule: "Availability", findUs: "Find us", store: "Store & bar", contact: "Contact",
   },
   actions: {
     book: "Book now", explore: "Explore", chat: "Chat with us", facebookPage: "Facebook page", language: "Choose language", openMenu: "Open menu", closeMenu: "Close menu", quickActions: "Quick actions", previousSlide: "Previous slide", nextSlide: "Next slide", chooseSlide: "Choose a slide", showSlide: "Show slide",

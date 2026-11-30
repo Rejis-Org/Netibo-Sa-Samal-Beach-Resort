@@ -20,7 +20,7 @@ export function SiteChat() {
     open, setOpen, conversation, messages, loading, sending, error, transcript,
     guestName, setGuestName, contact, setContact, draft, setDraft, sendMessage, retry,
   } = useSiteChat();
-  const { position, panelStyle, consumeSuppressedClick, pointerHandlers } = useDraggable();
+  const { position, panelStyle, docked, dockSide, dockStyle, dragging, consumeSuppressedClick, pointerHandlers } = useDraggable();
 
   return (
     <div className={`site-chat${open ? " site-chat-open" : ""}`}>
@@ -57,8 +57,8 @@ export function SiteChat() {
       </section>}
       <button
         type="button"
-        className="site-chat-launcher"
-        style={position ? { left: position.x, top: position.y, right: "auto", bottom: "auto" } : undefined}
+        className={`site-chat-launcher${docked ? ` site-chat-dock-${dockSide}` : ""}${dragging ? " site-chat-dragging" : ""}`}
+        style={docked ? dockStyle : position ? { left: position.x, top: position.y, right: "auto", bottom: "auto" } : undefined}
         aria-label={open ? t("close") : t("open")}
         aria-expanded={open}
         {...pointerHandlers}

@@ -236,7 +236,7 @@ export async function savePackageAction(formData: FormData) {
     notesFil === null ||
     notesCeb === null
   ) {
-    redirect("/admin/packages?error=package");
+    redirect("/admin/units?error=package");
   }
   if (
     (price !== null && price > 100_000_000) ||
@@ -244,7 +244,7 @@ export async function savePackageAction(formData: FormData) {
     sortOrder > 100_000 ||
     (formData.get("weekday_only") === "on" && formData.get("weekend_only") === "on")
   ) {
-    redirect("/admin/packages?error=package");
+    redirect("/admin/units?error=package");
   }
 
   const { data: oldRow, error: readError } = await admin.supabase
@@ -252,7 +252,7 @@ export async function savePackageAction(formData: FormData) {
     .select("*")
     .eq("id", id)
     .maybeSingle();
-  if (readError || !oldRow) redirect("/admin/packages?error=package");
+  if (readError || !oldRow) redirect("/admin/units?error=package");
   const update = {
     name: { en: nameEn, fil: nameFil, ceb: nameCeb },
     scope: scope as "exclusive" | "walk-in",
@@ -265,8 +265,8 @@ export async function savePackageAction(formData: FormData) {
     sort_order: sortOrder,
   };
   const { error } = await admin.supabase.from("packages").update(update).eq("id", id);
-  if (error) redirect("/admin/packages?error=package");
+  if (error) redirect("/admin/units?error=package");
   await logChange(admin.supabase, admin.userId, "packages", id, oldRow as unknown as Json, update as unknown as Json);
   revalidatePath("/", "layout");
-  redirect("/admin/packages?saved=package");
+  redirect("/admin/units?saved=package");
 }

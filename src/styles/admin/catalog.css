@@ -1,0 +1,79 @@
+﻿/* Cottages, rooms and prices, and the Corkage list: one card per category, heading on top. */
+.admin-catalog-jump {
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.admin-catalog-jump a {
+  padding: 8px 16px;
+  border: 1px solid #d6e5e2;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ocean);
+  font-size: 13px;
+  font-weight: 900;
+  text-decoration: none;
+}
+.admin-catalog-jump a:hover,
+.admin-catalog-jump a:focus-visible {
+  background: #e5f3f0;
+}
+.admin-catalog-section {
+  scroll-margin-top: 16px;
+  border: 1px solid #d6e5e2;
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+}
+.admin-catalog-section + .admin-catalog-section {
+  margin-top: 18px;
+}
+.admin-catalog-head {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  border-bottom: 1px solid #e4eeeb;
+  background: #f4faf9;
+}
+.admin-catalog-head h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 1000;
+}
+.admin-catalog-head p {
+  margin: 4px 0 0;
+  color: #5f7773;
+  font-size: 13px;
+  font-weight: 700;
+}
+.admin-catalog-head-side {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+}
+.admin-catalog-count {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #dff1ee;
+  color: var(--ocean);
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.admin-catalog-body {
+  padding: 14px;
+}
+.admin-corkage-list-form {
+  padding: 18px 20px 20px;
+}
+@media (max-width: 720px) {
+  .admin-catalog-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

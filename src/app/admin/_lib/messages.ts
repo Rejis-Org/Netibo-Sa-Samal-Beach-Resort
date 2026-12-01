@@ -5,6 +5,7 @@ export const errorMessages: Record<string, string> = {
   unitInUse:
     "This cottage or room already has bookings, so it can't be deleted. Turn off \"Show on public site\" to hide it instead.",
   package: "Please check the package fields and try saving again.",
+  corkage: "Please check the corkage list. Each item needs a name and a fee.",
   settings: "Please check the setting value and try saving again.",
   access: "Only the owner account can change resort settings.",
   booking: "That booking could not be updated. Refresh the list and try again.",
@@ -26,6 +27,7 @@ export const savedMessages: Record<string, string> = {
   manual: "Booking saved. The date is now on the calendar.",
   unitAdded: "Cottage or room added. The public pages now show the latest catalog.",
   unitDeleted: "Cottage or room deleted.",
+  corkage: "Corkage list saved. It now shows in the booking forms.",
   booking: "Booking updated.",
   extended: "The stay was extended.",
   checkin: "Guest checked in.",
@@ -38,6 +40,7 @@ export type Flash = { error?: string; saved?: string; receipt?: string };
 const warningErrors = new Set([
   "unit",
   "package",
+  "corkage",
   "settings",
   "access",
   "deadline",

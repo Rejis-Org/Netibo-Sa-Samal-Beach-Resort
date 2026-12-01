@@ -11,7 +11,7 @@ export function QuickActions() {
         <Link href={sectionHref("chats")}>Open live chats</Link>
         <Link href={sectionHref("bookings")}>Add a manual booking</Link>
         <Link href={sectionHref("blocked-dates")}>Close a date</Link>
-        <Link href={sectionHref("packages")}>Edit packages and prices</Link>
+        <Link href={sectionHref("units")}>Edit cottages, rooms and prices</Link>
       </div>
     </section>
   );

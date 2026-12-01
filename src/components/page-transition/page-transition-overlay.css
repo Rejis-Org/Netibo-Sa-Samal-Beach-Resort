@@ -1,0 +1,66 @@
+/* Plain CSS with a pt- prefix: the Tailwind loader rule in next.config.ts turns off CSS Modules. */
+.pt-overlay {
+  position: fixed;
+  inset: 0;
+  /* Above the sticky header (40) and the chat tab (1000), below toasts (2000) so error messages stay readable. */
+  z-index: 1100;
+  overflow: hidden;
+  /* Locked while covered: taps, drags and wheel scrolling never reach the page underneath. */
+  pointer-events: auto;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+.pt-overlay[hidden] {
+  display: none;
+}
+
+.pt-wash,
+.pt-piece {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pt-wash {
+  height: 112%;
+}
+
+.pt-piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pt-overlay:not([hidden]) :is(.pt-wash, .pt-piece, .pt-card) {
+  will-change: transform, opacity;
+}
+
+.pt-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  box-sizing: border-box;
+  width: min(48vw, 270px);
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: #fffdf7;
+  box-shadow: 4px 6px 0 rgb(6 43 41 / 35%);
+  transform: translate(-50%, -50%);
+}
+
+.pt-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 900px) and (min-height: 560px) {
+  .pt-card {
+    width: clamp(340px, 20vw, 370px);
+    padding: 16px 24px;
+    border-radius: 22px;
+  }
+}

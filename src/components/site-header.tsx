@@ -20,7 +20,14 @@ export function SiteHeader() {
   const actions = useTranslations("actions");
   const common = useTranslations("common");
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
+  // The menu is tied to the page it was opened on, so it also closes by itself on back/forward and language switch.
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const menuOpen = menuPath === pathname;
+  const setMenuOpen = (next: boolean | ((open: boolean) => boolean)) =>
+    setMenuPath((current) => {
+      const open = current === pathname;
+      return (typeof next === "function" ? next(open) : next) ? pathname : null;
+    });
 
   function isActive(href: string) {
     return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));

@@ -7,6 +7,7 @@ import { MotionProvider } from "@/components/motion-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteChat } from "@/components/site-chat";
+import { PageTransitionProvider } from "@/components/page-transition/page-transition-provider";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -51,11 +52,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       <body className={`${headingFont.variable} ${bodyFont.variable}`}>
         <NextIntlClientProvider messages={messages}>
           <MotionProvider>
-            <a href="#main" className="skip-link">{messages.common.skipToContent}</a>
-            <SiteHeader />
-            <main id="main">{children}</main>
-            <SiteFooter />
-            <SiteChat />
+            <PageTransitionProvider>
+              <a href="#main" className="skip-link">{messages.common.skipToContent}</a>
+              <SiteHeader />
+              <main id="main" tabIndex={-1}>{children}</main>
+              <SiteFooter />
+              <SiteChat />
+            </PageTransitionProvider>
           </MotionProvider>
         </NextIntlClientProvider>
       </body>

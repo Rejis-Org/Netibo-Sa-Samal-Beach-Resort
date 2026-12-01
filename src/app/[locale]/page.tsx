@@ -52,7 +52,7 @@ export default async function HomePage() {
               <p className="eyebrow highlight-kicker"><span className="highlight-mark" aria-hidden="true"><UtensilsIcon size={18} /></span>{t("storeKicker")}</p>
               <h3>{t("storeTitle")}</h3>
               <p>{t("storeText")}</p>
-              <Link className="text-link" href="/store-and-bar">{t("seeStore")} <ArrowUpRightIcon size={16} /></Link>
+              <Link className="text-link" href="/store">{t("seeStore")} <ArrowUpRightIcon size={16} /></Link>
             </div>
           </article>
         </div>

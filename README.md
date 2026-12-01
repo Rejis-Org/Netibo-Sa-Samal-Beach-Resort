@@ -45,7 +45,7 @@ The public pages read active units and packages through Supabase's publishable k
 - `/[locale]/stay`: cottages, rooms, capacities, and prices
 - `/[locale]/schedule`: public availability calendar without guest details
 - `/[locale]/book`: date selection, server-priced request, and private confirmation link
-- `/[locale]/store-and-bar`: food, store, and bar information
+- `/[locale]/store`: food and store information
 - `/[locale]/find-us`: location and directions placeholder
 - `/[locale]/contact`: phone and Facebook contact
 - `/[locale]/privacy` and `/[locale]/terms`: legal drafts that need owner review before online forms or payments launch

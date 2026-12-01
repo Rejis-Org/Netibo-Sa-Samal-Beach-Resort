@@ -14,7 +14,7 @@ const quickLinks = [
   { href: "/stay", key: "stay" },
   { href: "/schedule", key: "schedule" },
   { href: "/find-us", key: "findUs" },
-  { href: "/store-and-bar", key: "store" },
+  { href: "/store", key: "store" },
   { href: "/contact", key: "contact" },
 ] as const;
 

@@ -80,7 +80,7 @@
 .contact-choice span:last-child { display: inline-flex; align-items: center; gap: 6px; color: var(--ocean); font-size: 13px; font-weight: 1000; }
 .feature-split { width: min(950px, 100%); margin-inline: auto; display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
 .feature-note { min-height: 245px; padding: 28px; border-radius: 22px; background: #e3f3f1; }
-.feature-note-bar { background: #fff1d0; }
+.feature-split-single { width: min(560px, 100%); grid-template-columns: minmax(0, 1fr); }
 .feature-note h2 { margin: 16px 0 8px; font: 800 29px/1.05 var(--font-heading), sans-serif; }
 .feature-note p { color: var(--ink-soft); line-height: 1.6; }
 .find-us-grid { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 38px; }
@@ -137,6 +137,12 @@
   .catalog-card { min-height: 185px; padding: 16px; }
   .catalog-card h3 { font-size: 18px; }
   .catalog-unit-thumbs { display: none; }
+  /* Unit cards: the photo fills the top of the card instead of sitting inside the padding. */
+  .catalog-card.catalog-unit-card { padding: 0; overflow: hidden; }
+  .catalog-unit-card .catalog-unit-gallery { margin-bottom: 12px; }
+  .catalog-unit-card .catalog-unit-photo { border-radius: 0; }
+  .catalog-unit-card > :not(.catalog-unit-gallery) { margin-inline: 14px; }
+  .catalog-unit-card > .catalog-price { margin-bottom: 14px; }
   .contact-choice-grid { grid-template-columns: 1fr; }
   .contact-choice { min-height: 175px; }
   .resort-map { height: 430px; border-radius: 22px; }
@@ -146,6 +152,17 @@
   .resort-map-hint { display: none; }
   .resort-map .maplibregl-ctrl-attrib { max-width: calc(100% - 80px); }
   .find-us-card { position: relative; top: auto; left: auto; width: auto; margin-top: 14px; padding: 22px 22px 18px; border-color: var(--line); background: white; box-shadow: none; }
+}
+
+@media (max-width: 600px) {
+  /* Phones: one unit per row so each photo is wide enough to judge the space. */
+  .catalog-grid:has(> .catalog-unit-card) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .catalog-card.catalog-unit-card { min-height: 0; padding: 0 14px; flex-flow: row wrap; align-content: flex-start; column-gap: 6px; }
+  .catalog-unit-card .catalog-unit-gallery { width: calc(100% + 28px); margin-inline: -14px; }
+  .catalog-unit-card .catalog-unit-photo { aspect-ratio: 3 / 2; }
+  .catalog-unit-card > :not(.catalog-unit-gallery) { margin-inline: 0; }
+  .catalog-unit-card > h3, .catalog-unit-card > p:not(.catalog-feature), .catalog-unit-card > .catalog-price { flex: 0 0 100%; }
+  .catalog-unit-card > .catalog-price { padding-top: 6px; }
 }
 
 @media (max-width: 390px) {

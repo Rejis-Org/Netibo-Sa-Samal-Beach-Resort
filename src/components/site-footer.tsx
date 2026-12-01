@@ -23,7 +23,7 @@ export async function SiteFooter() {
           <Link href="/packages">{nav("packages")}</Link>
           <Link href="/stay">{nav("stay")}</Link>
           <Link href="/schedule">{nav("schedule")}</Link>
-          <Link href="/store-and-bar">{nav("store")}</Link>
+          <Link href="/store">{nav("store")}</Link>
           <Link href="/find-us">{nav("findUs")}</Link>
           <Link href="/contact">{nav("contact")}</Link>
         </nav>

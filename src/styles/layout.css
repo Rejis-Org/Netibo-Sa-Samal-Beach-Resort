@@ -35,8 +35,8 @@
 }
 
 @media (max-width: 740px) {
-  .site-header-inner { min-height: 68px; }
-  .brand img { height: 46px; }
+  .site-header-inner { min-height: 58px; }
+  .brand img { height: 34px; }
   .desktop-nav, .header-book { display: none; }
   .menu-toggle { display: inline-flex; }
   .footer-inner { grid-template-columns: 1fr 1fr; gap: 14px 20px; }

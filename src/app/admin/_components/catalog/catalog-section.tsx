@@ -4,14 +4,14 @@ type CatalogSectionProps = {
   id: string;
   title: string;
   help: string;
-  count: number;
-  countLabel: string;
   action?: ReactNode;
+  /** Keep the list inside a fixed-height box that scrolls on its own, so a long list does not stretch the page. */
+  scroll?: boolean;
   children: ReactNode;
 };
 
-/** One category on the Cottages, rooms and prices page: a heading with a short explanation, then its editors. */
-export function CatalogSection({ id, title, help, count, countLabel, action, children }: CatalogSectionProps) {
+/** One tab of the Cottages, rooms and prices page: a heading with a short explanation, then its editors. */
+export function CatalogSection({ id, title, help, action, scroll, children }: CatalogSectionProps) {
   return (
     <section id={id} className="admin-catalog-section" aria-labelledby={`${id}-title`}>
       <header className="admin-catalog-head">
@@ -19,14 +19,9 @@ export function CatalogSection({ id, title, help, count, countLabel, action, chi
           <h2 id={`${id}-title`}>{title}</h2>
           <p>{help}</p>
         </div>
-        <div className="admin-catalog-head-side">
-          <span className="admin-catalog-count">
-            {count} {countLabel}
-          </span>
-          {action}
-        </div>
+        {action && <div className="admin-catalog-head-side">{action}</div>}
       </header>
-      <div className="admin-catalog-body">{children}</div>
+      <div className={`admin-catalog-body${scroll ? " admin-catalog-body-scroll" : ""}`}>{children}</div>
     </section>
   );
 }

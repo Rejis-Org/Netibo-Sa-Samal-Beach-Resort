@@ -161,18 +161,18 @@ export async function saveUnitAction(formData: FormData) {
   const sortOrder = readInteger(formData, "sort_order");
   const fields = parseUnitFields(formData);
   if (!id || !fields || sortOrder === undefined || sortOrder === null || sortOrder > 100_000) {
-    redirect("/admin/units?error=unit");
+    redirect("/admin/units?error=unit#places");
   }
 
   const { data: oldRow, error: readError } = await admin.supabase.from("units").select("*").eq("id", id).maybeSingle();
-  if (readError || !oldRow) redirect("/admin/units?error=unit");
+  if (readError || !oldRow) redirect("/admin/units?error=unit#places");
   const update = { ...fields, sort_order: sortOrder };
   const { error } = await admin.supabase.from("units").update(update).eq("id", id);
-  if (error) redirect("/admin/units?error=unit");
+  if (error) redirect("/admin/units?error=unit#places");
   await removeUnusedUploads(admin.supabase, oldRow.photos, update.photos);
   await logChange(admin.supabase, admin.userId, "units", id, oldRow as unknown as Json, update as unknown as Json);
   revalidatePath("/", "layout");
-  redirect("/admin/units?saved=unit");
+  redirect("/admin/units?saved=unit#places");
 }
 
 // Deleting is only allowed when no booking points at the unit. Bookings keep the unit's id without a database link,
@@ -182,20 +182,20 @@ export async function deleteUnitAction(formData: FormData) {
   if (!admin) redirect("/admin/login");
 
   const id = readText(formData, "id", 64);
-  if (!id) redirect("/admin/units?error=unit");
+  if (!id) redirect("/admin/units?error=unit#places");
 
   const { data: oldRow, error: readError } = await admin.supabase.from("units").select("*").eq("id", id).maybeSingle();
-  if (readError || !oldRow) redirect("/admin/units?error=unit");
+  if (readError || !oldRow) redirect("/admin/units?error=unit#places");
 
   const { count, error: countError } = await admin.supabase
     .from("bookings")
     .select("id", { count: "exact", head: true })
     .contains("unit_ids", [id]);
-  if (countError) redirect("/admin/units?error=unit");
-  if ((count ?? 0) > 0) redirect("/admin/units?error=unitInUse");
+  if (countError) redirect("/admin/units?error=unit#places");
+  if ((count ?? 0) > 0) redirect("/admin/units?error=unitInUse#places");
 
   const { error } = await admin.supabase.from("units").delete().eq("id", id);
-  if (error) redirect("/admin/units?error=unit");
+  if (error) redirect("/admin/units?error=unit#places");
   await removeUnusedUploads(admin.supabase, oldRow.photos, []);
   try {
     await logChange(admin.supabase, admin.userId, "units", id, oldRow as unknown as Json, {}, "deleted");
@@ -203,7 +203,7 @@ export async function deleteUnitAction(formData: FormData) {
     // The unit is deleted; only its audit entry failed.
   }
   revalidatePath("/", "layout");
-  redirect("/admin/units?saved=unitDeleted");
+  redirect("/admin/units?saved=unitDeleted#places");
 }
 
 export async function savePackageAction(formData: FormData) {
@@ -218,6 +218,7 @@ export async function savePackageAction(formData: FormData) {
   const pax = readInteger(formData, "pax_included", true);
   const sortOrder = readInteger(formData, "sort_order");
   const scope = readText(formData, "scope", 20);
+  const tab = scope === "walk-in" ? "entrance" : "packages";
   const notesEn = readText(formData, "notes_en", 1000);
   const notesFil = readText(formData, "notes_fil", 1000);
   const notesCeb = readText(formData, "notes_ceb", 1000);
@@ -236,7 +237,7 @@ export async function savePackageAction(formData: FormData) {
     notesFil === null ||
     notesCeb === null
   ) {
-    redirect("/admin/units?error=package");
+    redirect("/admin/units?error=package#" + tab);
   }
   if (
     (price !== null && price > 100_000_000) ||
@@ -244,7 +245,7 @@ export async function savePackageAction(formData: FormData) {
     sortOrder > 100_000 ||
     (formData.get("weekday_only") === "on" && formData.get("weekend_only") === "on")
   ) {
-    redirect("/admin/units?error=package");
+    redirect("/admin/units?error=package#" + tab);
   }
 
   const { data: oldRow, error: readError } = await admin.supabase
@@ -252,7 +253,7 @@ export async function savePackageAction(formData: FormData) {
     .select("*")
     .eq("id", id)
     .maybeSingle();
-  if (readError || !oldRow) redirect("/admin/units?error=package");
+  if (readError || !oldRow) redirect("/admin/units?error=package#" + tab);
   const update = {
     name: { en: nameEn, fil: nameFil, ceb: nameCeb },
     scope: scope as "exclusive" | "walk-in",
@@ -265,8 +266,8 @@ export async function savePackageAction(formData: FormData) {
     sort_order: sortOrder,
   };
   const { error } = await admin.supabase.from("packages").update(update).eq("id", id);
-  if (error) redirect("/admin/units?error=package");
+  if (error) redirect("/admin/units?error=package#" + tab);
   await logChange(admin.supabase, admin.userId, "packages", id, oldRow as unknown as Json, update as unknown as Json);
   revalidatePath("/", "layout");
-  redirect("/admin/units?saved=package");
+  redirect("/admin/units?saved=package#" + tab);
 }

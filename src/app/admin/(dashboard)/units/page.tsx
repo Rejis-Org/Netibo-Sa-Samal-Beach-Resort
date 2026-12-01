@@ -1,5 +1,6 @@
 import { AddUnitButton } from "@/app/admin/_components/catalog/add-unit-button";
 import { CatalogSection } from "@/app/admin/_components/catalog/catalog-section";
+import { CatalogTabs } from "@/app/admin/_components/catalog/catalog-tabs";
 import { PackageEditor } from "@/app/admin/_components/catalog/package-editor";
 import { UnitEditor } from "@/app/admin/_components/catalog/unit-editor";
 import { requireAdmin } from "@/app/admin/_lib/require-admin";
@@ -22,54 +23,67 @@ export default async function AdminUnitsPage({ searchParams }: PageProps) {
 
   return (
     <AdminPageFrame section="units" flash={{ error, saved }} loadFailed={Boolean(units.error || packages.error)}>
-      <nav className="admin-catalog-jump" aria-label="Jump to a section">
-        <a href="#entrance">Entrance fees</a>
-        <a href="#places">Cottages and rooms</a>
-        <a href="#packages">Whole-resort packages</a>
-      </nav>
-
-      <CatalogSection
-        id="entrance"
-        title="Entrance fees"
-        help="What each adult and child pays to come in, for a day tour and for an overnight stay."
-        count={entranceFees.length}
-        countLabel={entranceFees.length === 1 ? "fee" : "fees"}
-      >
-        <div className="admin-editor-list">
-          {entranceFees.map((item) => (
-            <PackageEditor key={item.id} item={item} />
-          ))}
-        </div>
-      </CatalogSection>
-
-      <CatalogSection
-        id="places"
-        title="Cottages and rooms"
-        help="Update a price or turn a listing on or off. Hidden places stay out of the public site and the booking form."
-        count={unitList.length}
-        countLabel={unitList.length === 1 ? "place" : "places"}
-        action={<AddUnitButton />}
-      >
-        <div className="admin-editor-list">
-          {unitList.map((unit) => (
-            <UnitEditor key={unit.id} unit={unit} />
-          ))}
-        </div>
-      </CatalogSection>
-
-      <CatalogSection
-        id="packages"
-        title="Whole-resort packages"
-        help="Prices for renting the whole resort. Edit names in all three languages."
-        count={wholeResort.length}
-        countLabel={wholeResort.length === 1 ? "package" : "packages"}
-      >
-        <div className="admin-editor-list">
-          {wholeResort.map((item) => (
-            <PackageEditor key={item.id} item={item} />
-          ))}
-        </div>
-      </CatalogSection>
+      <CatalogTabs
+        label="Prices and places"
+        tabs={[
+          {
+            id: "entrance",
+            label: "Entrance fees",
+            count: entranceFees.length,
+            panel: (
+              <CatalogSection
+                id="entrance"
+                title="Entrance fees"
+                help="What each adult and child pays to come in, for a day tour and for an overnight stay."
+              >
+                <div className="admin-editor-list">
+                  {entranceFees.map((item) => (
+                    <PackageEditor key={item.id} item={item} />
+                  ))}
+                </div>
+              </CatalogSection>
+            ),
+          },
+          {
+            id: "places",
+            label: "Cottages and rooms",
+            count: unitList.length,
+            panel: (
+              <CatalogSection
+                id="places"
+                title="Cottages and rooms"
+                help="Update a price or turn a listing on or off. Hidden places stay out of the public site and the booking form."
+                action={<AddUnitButton />}
+                scroll
+              >
+                <div className="admin-editor-list">
+                  {unitList.map((unit) => (
+                    <UnitEditor key={unit.id} unit={unit} />
+                  ))}
+                </div>
+              </CatalogSection>
+            ),
+          },
+          {
+            id: "packages",
+            label: "Whole resort",
+            count: wholeResort.length,
+            panel: (
+              <CatalogSection
+                id="packages"
+                title="Whole-resort packages"
+                help="Prices for renting the whole resort. Edit names in all three languages."
+              >
+                <div className="admin-editor-list">
+                  {wholeResort.map((item) => (
+                    <PackageEditor key={item.id} item={item} />
+                  ))}
+                </div>
+              </CatalogSection>
+            ),
+          },
+        ]}
+      />
     </AdminPageFrame>
   );
 }

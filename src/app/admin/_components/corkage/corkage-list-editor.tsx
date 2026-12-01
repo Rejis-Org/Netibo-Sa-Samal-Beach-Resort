@@ -23,9 +23,11 @@ export function CorkageListEditor({ items }: { items: CorkageItem[] }) {
           labelPlaceholder="Item, for example Red Horse 6-pack"
           rows={corkageRows(items)}
         />
-        <button className="button button-blue" type="submit">
-          Save corkage list
-        </button>
+        <div className="admin-corkage-list-actions">
+          <button className="button button-blue button-small" type="submit">
+            Save corkage list
+          </button>
+        </div>
       </form>
     </section>
   );

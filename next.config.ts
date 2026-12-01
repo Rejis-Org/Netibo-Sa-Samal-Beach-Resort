@@ -14,6 +14,13 @@ const supabaseHost = (() => {
 })();
 
 const nextConfig: NextConfig = {
+  // Old links to the former store page keep working.
+  async redirects() {
+    return [
+      { source: "/store-and-bar", destination: "/store", permanent: true },
+      { source: "/:locale(en|ceb|fil)/store-and-bar", destination: "/:locale/store", permanent: true },
+    ];
+  },
   images: {
     remotePatterns: supabaseHost
       ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/unit-photos/**" }]

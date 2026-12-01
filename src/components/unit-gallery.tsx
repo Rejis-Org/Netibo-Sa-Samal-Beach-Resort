@@ -132,7 +132,7 @@ export function UnitGallery({ name, photos }: UnitGalleryProps) {
   return (
     <div className="catalog-unit-gallery">
       <button type="button" className="catalog-unit-photo catalog-unit-open" onClick={(event) => open(0, event.currentTarget)} aria-label={t("open", { name, count: photos.length })}>
-        <Image src={photos[0]} alt={name} fill sizes="(max-width: 740px) 50vw, 360px" />
+        <Image src={photos[0]} alt={name} fill sizes="(max-width: 600px) 100vw, (max-width: 740px) 50vw, 360px" />
         {photos.length > 1 && <span className="catalog-unit-count" aria-hidden="true"><ImageIcon />{photos.length}</span>}
       </button>
       {preview.length > 0 && (

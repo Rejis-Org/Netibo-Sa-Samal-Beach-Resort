@@ -4,8 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { Json } from "@/lib/supabase/database.types";
 import { getAdminContext } from "@/lib/supabase/admin";
-import { parseCorkageRows } from "@/lib/pricing";
-import { readText, readStrings, logChange } from "@/app/admin/_lib/action-helpers";
+import { readText, logChange } from "@/app/admin/_lib/action-helpers";
 
 const settingDefinitions = {
   contact_phone: "text",
@@ -56,31 +55,6 @@ export async function saveSettingAction(formData: FormData) {
   if (error) redirect("/admin/settings?error=settings");
   await logChange(admin.supabase, admin.userId, "settings", key, (oldRow as unknown as Json) ?? null, {
     key,
-    value,
-    updated_by: admin.userId,
-  });
-  revalidatePath("/", "layout");
-  redirect("/admin/settings?saved=settings");
-}
-
-// Corkage items guests can add with one tap on the booking form. Owner only, like the other resort settings.
-export async function saveCorkagePresetsAction(formData: FormData) {
-  const admin = await getAdminContext();
-  if (!admin) redirect("/admin/login");
-  if (admin.role !== "owner") redirect("/admin/settings?error=access");
-  const parsed = parseCorkageRows(
-    readStrings(formData, "corkage_label", 200),
-    readStrings(formData, "corkage_amount", 40),
-  );
-  if (parsed.invalid) redirect("/admin/settings?error=settings");
-  const value = parsed.items as unknown as Json;
-  const { data: oldRow } = await admin.supabase.from("settings").select("*").eq("key", "corkage_presets").maybeSingle();
-  const { error } = await admin.supabase
-    .from("settings")
-    .upsert({ key: "corkage_presets", value, updated_by: admin.userId }, { onConflict: "key" });
-  if (error) redirect("/admin/settings?error=settings");
-  await logChange(admin.supabase, admin.userId, "settings", "corkage_presets", (oldRow as unknown as Json) ?? null, {
-    key: "corkage_presets",
     value,
     updated_by: admin.userId,
   });

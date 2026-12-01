@@ -7,6 +7,7 @@ import type { makeBookingTitle } from "@/app/admin/_lib/booking-helpers";
 import { formatDate, peso } from "@/app/admin/_lib/format";
 import { maxExtensionDays } from "@/lib/availability";
 import type { Database } from "@/lib/supabase/database.types";
+import type { CorkageItem } from "@/lib/pricing";
 
 type Booking = Database["public"]["Tables"]["bookings"]["Row"];
 
@@ -16,9 +17,10 @@ type BookingCardProps = {
   today: string;
   openBookings: Booking[];
   closedDates: string[];
+  corkagePresets: CorkageItem[];
 };
 
-export function BookingCard({ booking, bookingTitle, today, openBookings, closedDates }: BookingCardProps) {
+export function BookingCard({ booking, bookingTitle, today, openBookings, closedDates, corkagePresets }: BookingCardProps) {
   const date =
     booking.date_end > booking.date_start
       ? `${formatDate(booking.date_start)} – ${formatDate(booking.date_end)}`
@@ -71,7 +73,7 @@ export function BookingCard({ booking, bookingTitle, today, openBookings, closed
       )}
       <BookingActions booking={booking} />
       {canExtend && <ExtendBookingForm booking={booking} maxDays={extendDays} />}
-      <EditBookingForm booking={booking} />
+      <EditBookingForm booking={booking} corkagePresets={corkagePresets} />
     </article>
   );
 }

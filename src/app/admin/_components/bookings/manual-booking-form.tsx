@@ -2,7 +2,7 @@
 
 import { createManualBookingAction } from "@/app/admin/_actions/bookings";
 import { peso } from "@/app/admin/_lib/format";
-import { CorkageRows } from "@/app/admin/_components/bookings/corkage-rows";
+import { CorkagePicker } from "@/app/admin/_components/bookings/corkage-picker";
 import { AnimatedDetails } from "@/app/admin/_components/ui/animated-details";
 import { UnitPicker } from "@/app/admin/_components/bookings/unit-picker";
 import { useManualBooking, type ManualBookingProps } from "@/app/admin/_components/bookings/use-manual-booking";
@@ -36,7 +36,7 @@ export function ManualBookingForm(props: ManualBookingProps) {
     total,
     totalInput,
     setTotalInput,
-    edit,
+    setRows,
     canSubmit,
   } = useManualBooking(props);
 
@@ -165,12 +165,7 @@ export function ManualBookingForm(props: ManualBookingProps) {
           All guest names (one per line, optional)
           <textarea name="guest_names" rows={3} maxLength={6000} placeholder={"robert\nmaria"} />
         </label>
-        <CorkageRows
-          help="Corkage: item and fee. A new row appears when you fill the last one."
-          labelPlaceholder="Item"
-          rows={rows}
-          onChange={edit}
-        />
+        <CorkagePicker presets={props.corkagePresets} rows={rows} onChange={setRows} />
 
         <label>
           Total (PHP) — filled in automatically, type to change it
@@ -200,7 +195,7 @@ export function ManualBookingForm(props: ManualBookingProps) {
         <p className="admin-help admin-field-wide">
           Automatic total: <strong>{total === null ? "not available yet" : peso.format(total)}</strong>
           {kind !== "exclusive" && (fees.adult === null || fees.child === null)
-            ? " (the entrance fees are missing from Packages and prices)"
+            ? " (the entrance fees are missing from Cottages, rooms and prices)"
             : ""}
         </p>
         <button className="button button-blue admin-field-wide" type="submit" disabled={!canSubmit}>

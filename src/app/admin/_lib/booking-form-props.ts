@@ -30,6 +30,7 @@ export function manualBookingFormProps(
     unitRows: unitRows ?? [],
     entranceFees: options.entranceFees,
     extraGuestFee: options.extraGuestFee,
+    corkagePresets: options.corkagePresets,
     today,
   };
 }

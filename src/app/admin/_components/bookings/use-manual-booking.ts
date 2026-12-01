@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { dayCount, unitsTakenInRange, type UnitAvailabilityRow } from "@/lib/availability";
-import { MAX_CORKAGE_ROWS, parseCorkageRows, priceExclusive, priceStay } from "@/lib/pricing";
+import { parseCorkageRows, priceExclusive, priceStay, type CorkageItem } from "@/lib/pricing";
 import type { EntranceFees } from "@/lib/booking-data";
 
 export type ManualBookingProps = {
@@ -16,6 +16,8 @@ export type ManualBookingProps = {
   unitRows: UnitAvailabilityRow[];
   entranceFees: EntranceFees;
   extraGuestFee: number | null;
+  /** The corkage list from the Corkage page. Corkage is picked from it, not typed. */
+  corkagePresets: CorkageItem[];
   today: string;
   /** Walk-in mode: today only, confirmed, and the guest is checked in right away. */
   walkIn?: boolean;
@@ -43,7 +45,6 @@ export function useManualBooking({
   const [adults, setAdults] = useState(1);
   const [children, setChildren] = useState(0);
   const [rows, setRows] = useState<Row[]>([blank(1)]);
-  const [nextKey, setNextKey] = useState(2);
 
   const bookable = units.filter((unit) => unit.price !== null);
   const multiDay = kind === "unit";
@@ -107,15 +108,6 @@ export function useManualBooking({
     if (priced.ok) total = priced.breakdown.total;
   }
 
-  function edit(key: number, field: "label" | "amount", value: string) {
-    const next = rows.map((row) => (row.key === key ? { ...row, [field]: value } : row));
-    const last = next[next.length - 1];
-    if ((last.label || last.amount) && next.length < MAX_CORKAGE_ROWS) {
-      setRows([...next, blank(nextKey)]);
-      setNextKey(nextKey + 1);
-    } else setRows(next);
-  }
-
   const canSubmit =
     Boolean(start) &&
     adults + children >= 1 &&
@@ -148,7 +140,7 @@ export function useManualBooking({
     total,
     totalInput,
     setTotalInput,
-    edit,
+    setRows,
     canSubmit,
   };
 }

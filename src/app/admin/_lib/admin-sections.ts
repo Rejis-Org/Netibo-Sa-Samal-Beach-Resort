@@ -7,7 +7,7 @@ export type AdminSectionId =
   | "availability"
   | "blocked-dates"
   | "units"
-  | "packages"
+  | "corkage"
   | "settings";
 export type AdminGroup = "main" | "guests" | "manage" | "owner";
 
@@ -82,19 +82,20 @@ export const adminSections: AdminSection[] = [
   },
   {
     id: "units",
-    label: "Cottages and rooms",
-    eyebrow: "Places to stay",
-    description: "Update a price or turn a listing on or off.",
+    label: "Cottages, rooms and prices",
+    eyebrow: "Places to stay and rates",
+    description:
+      "Entrance fees, cottages and rooms, and whole-resort packages, each in its own section. Prices are whole Philippine pesos.",
     group: "manage",
     icon: "M3 20V10l9-6 9 6v10M9 20v-6h6v6",
   },
   {
-    id: "packages",
-    label: "Packages and prices",
-    eyebrow: "Rates",
-    description: "Prices are whole Philippine pesos. Edit names in all three languages.",
+    id: "corkage",
+    label: "Corkage list",
+    eyebrow: "Bookings",
+    description: "Corkage on a booking is chosen from this list, not typed. Add the items and fees here first.",
     group: "manage",
-    icon: "M20 12l-8 8-9-9V3h8l9 9zM7.5 7.5h.01",
+    icon: "M9 3h6v4l2 3v11H7V10l2-3V3zM7 14h10",
   },
   {
     id: "settings",

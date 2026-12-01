@@ -166,3 +166,39 @@
     grid-column: auto;
   }
 }
+
+/* Corkage dropdown: pick an item from the Corkage list; the fee fills in. */
+.admin-corkage-pick {
+  margin: 0;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  border: 1px solid #d6e5e2;
+  border-radius: 12px;
+}
+.admin-corkage-pick legend {
+  padding-inline: 6px;
+  color: #4a6663;
+  font-size: 12px;
+  font-weight: 900;
+}
+.admin-corkage-pick .admin-help {
+  margin: 0;
+}
+.admin-corkage-pick-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px 40px;
+  align-items: center;
+  gap: 8px;
+}
+.admin-corkage-fee {
+  text-align: right;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 900;
+}
+@media (max-width: 600px) {
+  .admin-corkage-pick-row {
+    grid-template-columns: minmax(0, 1fr) 84px 40px;
+  }
+}

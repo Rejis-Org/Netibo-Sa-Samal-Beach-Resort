@@ -1,13 +1,12 @@
 import type { Database } from "@/lib/supabase/database.types";
-import { normalizeCorkageItems } from "@/lib/pricing";
+import { normalizeCorkageItems, type CorkageItem } from "@/lib/pricing";
 import { editBookingAction } from "@/app/admin/_actions/bookings";
 import { AnimatedDetails } from "@/app/admin/_components/ui/animated-details";
-import { CorkageRows } from "./corkage-rows";
-import { corkageRows } from "./corkage-rows-data";
+import { CorkageField } from "./corkage-field";
 
 type Booking = Database["public"]["Tables"]["bookings"]["Row"];
 
-export function EditBookingForm({ booking }: { booking: Booking }) {
+export function EditBookingForm({ booking, corkagePresets }: { booking: Booking; corkagePresets: CorkageItem[] }) {
   return (
     <AnimatedDetails
       className="admin-booking-edit"
@@ -36,11 +35,7 @@ export function EditBookingForm({ booking }: { booking: Booking }) {
           Children ages 5–10
           <input name="children" type="number" min={0} max={1000} required defaultValue={booking.children} />
         </label>
-        <CorkageRows
-          help="Corkage items and fees. Use Add corkage for more rows; blank rows are skipped."
-          labelPlaceholder="Item"
-          rows={corkageRows(normalizeCorkageItems(booking.corkage_items))}
-        />
+        <CorkageField presets={corkagePresets} initial={normalizeCorkageItems(booking.corkage_items)} />
 
         <label>
           Total (PHP)

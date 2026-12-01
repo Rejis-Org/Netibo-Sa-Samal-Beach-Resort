@@ -52,6 +52,7 @@ export default async function AdminBookingsPage({ searchParams }: PageProps) {
             today={today}
             openBookings={openBookings.data ?? []}
             closedDates={closedDates}
+            corkagePresets={options?.corkagePresets ?? []}
           />
         ))}
       </div>

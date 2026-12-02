@@ -5,8 +5,8 @@ const messages = {
   common: { skipToContent: "Laktawi ang pangunang sulod", homeLabel: "Home sa Netibo sa Samal" },
   chat: {
     eyebrow: "Netibo sa Samal", title: "Pakig-chat sa resort", open: "Chat", close: "Sirad-i ang chat", online: "Live nga suporta", connecting: "Nagkonektar…",
-    name: "Imong ngalan (opsyonal)", contact: "Telepono o email (opsyonal)", intro: "Pagpadala og mensahe ug motubag ang among team dinhi. Ang mga booking request gikan niining browser makita sa samang panag-istorya.",
-    messagePlaceholder: "Pagsulat og mensahe…", send: "Ipadala", sending: "Nagpadala…", sent: "Naipadala", seen: "Nakita", retry: "Sulayi pag-usab",
+    name: "Imong ngalan (opsyonal)", contact: "Telepono o email (opsyonal)", intro: "Pagpadala og mensahe ug motubag ang among team dinhi. Ang mga booking request nga imong ipadala gikan niini nga bintana makita sa samang panag-istorya.",
+    messagePlaceholder: "Pagsulat og mensahe…", send: "Ipadala", sending: "Nagpadala…", sent: "Naipadala", seen: "Nakita", retry: "Sulayi pag-usab", newChat: "Bag-ong chat", newChatTitle: "Magsugod og bag-ong chat?", newChatBody: "Mawala kini sa screen, apan makita gihapon sa resort ang imong gipadala na.", newChatAction: "Magsugod og bag-ong chat", cancel: "Kanselahon", staffSession: "Naka-sign in ka sa admin sa resort niini nga browser. Ablihi ang chat sa private window aron masulayan isip bisita.",
     unavailable: "Dili pa magamit ang chat.", connectionError: "Dili makakonektar sa chat. Sulayi pag-usab.", realtimeError: "Naputol ang live update. Ablihi pag-usab ang chat aron magkonektar.",
     sendError: "Wala maipadala ang imong mensahe. Sulayi pag-usab.", bookingRequest: "Booking request", reference: "Reference", guest: "Bisita", bookingType: "Booking",
     date: "Petsa", guests: "Mga bisita", adults: "hamtong", children: "bata", total: "Gibanabanang total (PHP)", phone: "Telepono", email: "Email", notes: "Mga nota",

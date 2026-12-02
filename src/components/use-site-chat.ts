@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { claimChatTab, releaseChatTab, tabOwnsChat } from "@/lib/chat-tab";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import type { Database } from "@/lib/supabase/database.types";
 
@@ -20,6 +21,26 @@ export function useSiteChat() {
   const [error, setError] = useState("");
   const [attempted, setAttempted] = useState(false);
   const transcript = useRef<HTMLDivElement>(null);
+  // True while this hook signs the guest out itself, so the sign-out listener below ignores its own event.
+  const signingOut = useRef(false);
+
+  // Clears everything shown on screen, including the name and phone the previous guest typed.
+  const resetChat = useCallback(() => {
+    setConversation(null);
+    setMessages([]);
+    setGuestName("");
+    setContact("");
+    setDraft("");
+    setError("");
+    setAttempted(false);
+  }, []);
+
+  const signOutGuest = useCallback(async () => {
+    if (!supabase) return;
+    signingOut.current = true;
+    await supabase.auth.signOut({ scope: "local" });
+    signingOut.current = false;
+  }, [supabase]);
 
   const startConversation = useCallback(async () => {
     if (!supabase) {
@@ -34,7 +55,19 @@ export function useSiteChat() {
       setLoading(false);
       return;
     }
-    if (!sessionData.session) {
+    let session = sessionData.session;
+    if (session && !session.user.is_anonymous) {
+      // Staff are signed in here. Their account must never become a guest chat, and signing in as a guest would sign them out.
+      setError(t("staffSession"));
+      setLoading(false);
+      return;
+    }
+    if (session && !tabOwnsChat()) {
+      // This guest session was left by an earlier visit in this browser, so it is not this visitor's chat. Start fresh.
+      await signOutGuest();
+      session = null;
+    }
+    if (!session) {
       const { error: signInError } = await supabase.auth.signInAnonymously();
       if (signInError) {
         setError(t("connectionError"));
@@ -52,6 +85,7 @@ export function useSiteChat() {
       setLoading(false);
       return;
     }
+    claimChatTab(currentConversation.id);
     setConversation(currentConversation);
     setGuestName(currentConversation.guest_name ?? "");
     setContact(currentConversation.contact ?? "");
@@ -65,7 +99,7 @@ export function useSiteChat() {
       if (readError) setError(t("connectionError"));
     }
     setLoading(false);
-  }, [supabase, t]);
+  }, [signOutGuest, supabase, t]);
 
   useEffect(() => {
     if (!open || conversation || loading || attempted) return;
@@ -75,6 +109,24 @@ export function useSiteChat() {
     }, 0);
     return () => window.clearTimeout(timer);
   }, [attempted, conversation, loading, open, startConversation]);
+
+  // Another tab ended the guest session, so this tab must not keep showing that conversation.
+  useEffect(() => {
+    if (!supabase) return;
+    let restartTimer: number | undefined;
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_OUT" || signingOut.current) return;
+      resetChat();
+      // Wait before restarting so the tab that ended the session can finish signing its new guest in; then this tab joins it.
+      setAttempted(true);
+      window.clearTimeout(restartTimer);
+      restartTimer = window.setTimeout(() => setAttempted(false), 2500);
+    });
+    return () => {
+      data.subscription.unsubscribe();
+      window.clearTimeout(restartTimer);
+    };
+  }, [resetChat, supabase]);
 
   useEffect(() => {
     if (!supabase || !conversation) return;
@@ -148,6 +200,15 @@ export function useSiteChat() {
     setSending(false);
   }
 
+  // The guest leaves this conversation for good on this screen. The resort keeps it, and a new chat starts on the next open.
+  async function endChat() {
+    if (!supabase) return;
+    releaseChatTab();
+    const { data } = await supabase.auth.getSession();
+    if (data.session?.user.is_anonymous) await signOutGuest();
+    resetChat();
+  }
+
   function retry() {
     setConversation(null);
     setMessages([]);
@@ -157,6 +218,6 @@ export function useSiteChat() {
 
   return {
     open, setOpen, conversation, messages, loading, sending, error, transcript,
-    guestName, setGuestName, contact, setContact, draft, setDraft, sendMessage, retry,
+    guestName, setGuestName, contact, setContact, draft, setDraft, sendMessage, retry, endChat,
   };
 }

@@ -5,8 +5,8 @@ const messages = {
   common: { skipToContent: "Lumaktaw sa pangunahing nilalaman", homeLabel: "Home ng Netibo sa Samal" },
   chat: {
     eyebrow: "Netibo sa Samal", title: "Makipag-chat sa resort", open: "Chat", close: "Isara ang chat", online: "Live na suporta", connecting: "Kumokonekta…",
-    name: "Pangalan (opsyonal)", contact: "Telepono o email (opsyonal)", intro: "Magpadala ng mensahe at sasagot ang aming team dito. Lalabas sa usapang ito ang mga booking request mula sa browser na ito.",
-    messagePlaceholder: "Magsulat ng mensahe…", send: "Ipadala", sending: "Ipinapadala…", sent: "Naipadala", seen: "Nakita", retry: "Subukan ulit",
+    name: "Pangalan (opsyonal)", contact: "Telepono o email (opsyonal)", intro: "Magpadala ng mensahe at sasagot ang aming team dito. Lalabas sa usapang ito ang mga booking request na ipapadala mo mula sa window na ito.",
+    messagePlaceholder: "Magsulat ng mensahe…", send: "Ipadala", sending: "Ipinapadala…", sent: "Naipadala", seen: "Nakita", retry: "Subukan ulit", newChat: "Bagong chat", newChatTitle: "Magsimula ng bagong chat?", newChatBody: "Mabubura ito sa screen na ito, pero makikita pa rin ng resort ang naipadala mo na.", newChatAction: "Magsimula ng bagong chat", cancel: "Kanselahin", staffSession: "Naka-sign in ka sa admin ng resort sa browser na ito. Buksan ang chat sa private window para subukan bilang bisita.",
     unavailable: "Hindi muna available ang chat.", connectionError: "Hindi makakonekta sa chat. Subukan ulit.", realtimeError: "Naputol ang live update. Buksan muli ang chat para kumonekta.",
     sendError: "Hindi naipadala ang mensahe. Subukan ulit.", bookingRequest: "Booking request", reference: "Reference", guest: "Bisita", bookingType: "Booking",
     date: "Petsa", guests: "Mga bisita", adults: "matatanda", children: "bata", total: "Tinatayang kabuuan (PHP)", phone: "Telepono", email: "Email", notes: "Mga tala",

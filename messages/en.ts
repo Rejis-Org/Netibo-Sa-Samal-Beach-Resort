@@ -8,8 +8,8 @@ const messages = {
   common: { skipToContent: "Skip to main content", homeLabel: "Netibo sa Samal home" },
   chat: {
     eyebrow: "Netibo sa Samal", title: "Chat with the resort", open: "Chat", close: "Close chat", online: "Live support", connecting: "Connecting…",
-    name: "Your name (optional)", contact: "Phone or email (optional)", intro: "Send us a message and our team will reply here. Booking requests from this browser will appear in this conversation.",
-    messagePlaceholder: "Write a message…", send: "Send", sending: "Sending…", sent: "Sent", seen: "Seen", retry: "Try again",
+    name: "Your name (optional)", contact: "Phone or email (optional)", intro: "Send us a message and our team will reply here. Booking requests you send from this window will appear in this conversation.",
+    messagePlaceholder: "Write a message…", send: "Send", sending: "Sending…", sent: "Sent", seen: "Seen", retry: "Try again", newChat: "New chat", newChatTitle: "Start a new chat?", newChatBody: "This clears the conversation from this screen. The resort can still see what you already sent.", newChatAction: "Start new chat", cancel: "Cancel", staffSession: "You are signed in to the resort admin in this browser. Open the chat in a private window to try it as a guest.",
     unavailable: "Chat is unavailable right now.", connectionError: "Could not connect to chat. Please try again.", realtimeError: "Live updates disconnected. Reopen chat to reconnect.",
     sendError: "Your message could not be sent. Please try again.", bookingRequest: "Booking request", reference: "Reference", guest: "Guest", bookingType: "Booking",
     date: "Date", guests: "Guests", adults: "adults", children: "children", total: "Estimated total (PHP)", phone: "Phone", email: "Email", notes: "Notes",

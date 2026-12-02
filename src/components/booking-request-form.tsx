@@ -6,6 +6,7 @@ import { AvailabilityCalendar } from "@/components/availability-calendar";
 import type { AvailabilityDay, BookingOptions } from "@/lib/booking-data";
 import type { AppLocale } from "@/i18n/routing";
 import { submitBookingRequest } from "@/app/[locale]/book/actions";
+import { claimChatTab } from "@/lib/chat-tab";
 import { MAX_STAY_DAYS, addDays, dayCount, unitsTakenInRange, type UnitAvailabilityRow } from "@/lib/availability";
 import { MAX_CORKAGE_ROWS, parseCorkageRows, priceExclusive, priceStay, type CorkageItem } from "@/lib/pricing";
 
@@ -120,7 +121,7 @@ export function BookingRequestForm({ locale, options, days, unitRows, minDate, m
     && !(kind === "exclusive" && !packageId) && !(kind === "unit" && chosenUnitIds.length === 0);
 
   return (
-    <form id="booking-form" action={submitBookingRequest} className="booking-form">
+    <form id="booking-form" action={submitBookingRequest} onSubmit={() => claimChatTab("booking")} className="booking-form">
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="kind" value={kind} />
       <label className="booking-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
